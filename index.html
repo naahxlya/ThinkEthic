@@ -3,35 +3,36 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#17251f">
+  <meta name="theme-color" content="#080d0b">
   <meta name="description" content="ThinkEthic: uma experiência interativa de reflexão sobre decisões éticas.">
-  <title>ThinkEthic | Ética em perspectiva</title>
+  <title>ThinkEthic | Ética em prespectiva</title>
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
 <body>
   <div class="ambient ambient-one" aria-hidden="true"></div>
   <div class="ambient ambient-two" aria-hidden="true"></div>
+  <div class="interface-stamp" aria-hidden="true">TE / 001<br>ÉTICA EM<br>PERSPECTIVA</div>
 
   <header class="topbar">
     <a class="brand" href="#" aria-label="ThinkEthic, início" id="brand-home">
       <span class="brand-mark">T·E</span>
       <span class="brand-name">Think<span>Ethic</span></span>
     </a>
-    <span class="topbar-note"><span class="status-dot"></span> Reflexão ética interativa</span>
+    <span class="topbar-note"><span class="status-dot"></span> Núcleo de reflexão ativado</span>
   </header>
 
   <main class="app-shell">
     <section class="screen welcome-screen active" id="welcome-screen" aria-labelledby="welcome-title">
       <div class="welcome-copy">
-        <p class="eyebrow"><span class="eyebrow-line"></span> PENSE. PONDERE. DECIDA.</p>
-        <h1 id="welcome-title">Toda decisão<br>conta uma <em>história.</em></h1>
+        <p class="eyebrow"><span class="eyebrow-line"></span> PROTOCOLO 01 // PENSE. PONDERE. DECIDA.</p>
+        <h1 id="welcome-title">Decisões<br>contam <em>histórias</em></h1>
         <p class="lead">O ThinkEthic propõe situações do cotidiano profissional para explorar como você pondera consequências, imparcialidade, prudência e revisão de ideias.</p>
         <div class="welcome-meta">
           <div class="meta-item"><span class="meta-icon">◷</span><span><strong>5 a 8 minutos</strong><small>para concluir</small></span></div>
           <div class="meta-item"><span class="meta-icon">◎</span><span><strong>12 dilemas</strong><small>uma pergunta por vez</small></span></div>
         </div>
-        <button class="button button-primary" id="start-button">Começar reflexão <span aria-hidden="true">↗</span></button>
+        <button class="button button-primary" id="start-button" type="button" onclick="window.ThinkEthic.startQuiz()">Começar reflexão <span aria-hidden="true">↗</span></button>
         <p class="privacy-note"><span aria-hidden="true">⌁</span> Suas respostas ficam nesta página. Não há cadastro nem envio de dados.</p>
       </div>
       <aside class="welcome-art" aria-label="Ilustração abstrata sobre reflexão e escolhas">
@@ -39,10 +40,10 @@
         <div class="orbit orbit-small"></div>
         <div class="art-core">
           <span class="core-symbol">T<span>·</span>E</span>
-          <span class="core-caption">ética em<br>perspectiva</span>
+          <span class="core-caption">human judgment<br>required</span>
         </div>
-        <div class="floating-note note-top"><span class="note-index">01</span><span>Considere<br>as consequências</span></div>
-        <div class="floating-note note-bottom"><span class="note-index">02</span><span>Questione<br>seus critérios</span></div>
+        <div class="floating-note note-top"><span class="note-index">01</span><span>Mapeie<br>as consequências</span></div>
+        <div class="floating-note note-bottom"><span class="note-index">02</span><span>Audite<br>seus critérios</span></div>
         <div class="art-spark spark-one">✳</div><div class="art-spark spark-two">✳</div>
       </aside>
     </section>
@@ -57,8 +58,8 @@
       </div>
       <div class="question-layout">
         <div class="question-main">
-          <p class="eyebrow" id="dimension-label">DIMENSÃO EM ANÁLISE</p>
-          <h2 id="question-title">Pergunta aparece aqui</h2>
+          <p class="eyebrow" id="dimension-label">DIMENSÃO EM ANÁLISE // SCAN</p>
+          <h2 id="question-title" tabindex="-1">Pergunta aparece aqui</h2>
           <p class="question-context" id="question-context"></p>
           <div class="options-list" id="options-list"></div>
           <div class="answer-feedback" id="answer-feedback" hidden aria-live="polite">
@@ -72,7 +73,7 @@
         </div>
         <aside class="question-aside">
           <div class="aside-number" id="aside-number">01<span>/12</span></div>
-          <p class="aside-heading">Uma escolha de cada vez.</p>
+          <p class="aside-heading">Uma escolha por ciclo.</p>
           <p class="aside-copy">Não existe uma resposta que defina toda a sua ética. Observe o contexto, as pessoas envolvidas e as consequências possíveis.</p>
           <div class="aside-rule"></div>
           <p class="remaining-label">PARA O FINAL</p>
@@ -83,7 +84,7 @@
 
     <section class="screen result-screen" id="result-screen" aria-labelledby="result-title">
       <div class="result-heading">
-        <p class="eyebrow"><span class="eyebrow-line"></span> SUA REFLEXÃO EM PERSPECTIVA</p>
+        <p class="eyebrow"><span class="eyebrow-line"></span> RELATÓRIO DE SESSÃO // ANÁLISE CONCLUÍDA</p>
         <h2 id="result-title">O que suas escolhas revelam <em>neste recorte?</em></h2>
         <p class="result-intro">Este panorama resume suas respostas aos dilemas apresentados. É um ponto de partida para reflexão, não um veredito sobre quem você é.</p>
       </div>
@@ -128,8 +129,8 @@
   </main>
 
   <footer class="site-footer">
-    <span>ThinkEthic <span class="footer-dot">·</span> Ética em perspectiva</span>
-    <span>Um instrumento de reflexão, não de julgamento.</span>
+    <span>THINKETHIC <span class="footer-dot">//</span> INTERFACE DE DECISÃO ÉTICA</span>
+    <span>É NECESSÁRIO O OLHAR HUMANO  · INSTRUMENTO DE REFLEXÃO, NÃO DE JULGAMENTO</span>
   </footer>
 </body>
 </html>

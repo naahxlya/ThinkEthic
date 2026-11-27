@@ -173,7 +173,8 @@ questions.forEach(question => shuffleArray(question.options));
 const state = {
   current: 0,
   answers: Array(questions.length).fill(null),
-  fromResult: false
+  fromResult: false,
+  navigating: false
 };
 
 const screens = {
@@ -204,6 +205,7 @@ function showScreen(name) {
 }
 
 function startQuiz() {
+  state.navigating = false;
   state.current = 0;
   state.answers = Array(questions.length).fill(null);
   state.fromResult = false;
@@ -269,23 +271,52 @@ function selectOption(index) {
   if (chosen) chosen.focus({ preventScroll: true });
 }
 
+function navigateQuestion(direction) {
+  if (state.navigating) return;
+
+  const nextIndex = state.current + direction;
+  if (nextIndex < 0 || nextIndex >= questions.length) return;
+  if (direction > 0 && state.answers[state.current] === null) return;
+
+  state.navigating = true;
+  const layout = document.querySelector(".question-layout");
+  const leavingClass = direction > 0 ? "question-leaving-next" : "question-leaving-previous";
+  const enteringClass = direction > 0 ? "question-entering-next" : "question-entering-previous";
+
+  layout.classList.remove("question-entering-next", "question-entering-previous");
+  layout.classList.add(leavingClass);
+
+  // A pergunta muda dentro da mesma página. Nenhum formulário é enviado
+  // e o navegador não recarrega o documento.
+  window.setTimeout(() => {
+    state.current = nextIndex;
+    renderQuestion();
+
+    layout.classList.remove(leavingClass);
+    layout.classList.add(enteringClass);
+
+    // Mantém a posição de leitura e transfere o foco para o novo enunciado.
+    questionTitle.focus({ preventScroll: true });
+
+    window.setTimeout(() => {
+      layout.classList.remove(enteringClass);
+      state.navigating = false;
+    }, 260);
+  }, 180);
+}
+
 function goNext() {
-  if (state.answers[state.current] === null) return;
   if (state.current === questions.length - 1) {
+    if (state.answers[state.current] === null || state.navigating) return;
     renderResults();
     showScreen("result");
     return;
   }
-  state.current += 1;
-  renderQuestion();
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  navigateQuestion(1);
 }
 
 function goPrevious() {
-  if (state.current > 0) {
-    state.current -= 1;
-    renderQuestion();
-  }
+  navigateQuestion(-1);
 }
 
 function calculateResults() {
@@ -374,6 +405,7 @@ function renderResults() {
 }
 
 function reviewAnswers() {
+  state.navigating = false;
   const firstAnswered = state.answers.findIndex(answer => answer === null);
   state.current = firstAnswered === -1 ? 0 : firstAnswered;
   state.fromResult = true;
@@ -381,7 +413,21 @@ function reviewAnswers() {
   renderQuestion();
 }
 
-startButton.addEventListener("click", startQuiz);
+// API pública usada pelo botão inicial do index.html.
+window.ThinkEthic = {
+  startQuiz() {
+    console.info("[ThinkEthic] Clique em Começar reflexão detectado.");
+    try {
+      startQuiz();
+      console.info("[ThinkEthic] Questionário iniciado.");
+    } catch (error) {
+      console.error("[ThinkEthic] Falha ao iniciar o questionário:", error);
+      alert("Não foi possível iniciar o questionário. Abra o Console (F12) para consultar o erro.");
+    }
+  }
+};
+
+console.info("[ThinkEthic] JavaScript carregado e API inicializada.");
 nextButton.addEventListener("click", goNext);
 previousButton.addEventListener("click", goPrevious);
 document.getElementById("exit-quiz").addEventListener("click", () => showScreen("welcome"));
